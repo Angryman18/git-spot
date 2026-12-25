@@ -2,7 +2,15 @@
 
 <img width="270" height="129" alt="image" src="https://github.com/user-attachments/assets/bc2aa4b6-37a0-4cb4-b55f-f83ce35eb9c5" />
 
-## follow the guide to deploy for your own
+## Use it
+
+Add this to your profile README, with the domain of the deployed service:
+
+```md
+![Profile Views](https://your-domain/api/your-github-username)
+```
+
+## Running the service
 
 # Database Setup Guide
 
@@ -29,6 +37,7 @@ Create a `.env.local` file in your project root:
 ```bash
 UPSTASH_REDIS_REST_URL=your_redis_rest_url_here
 UPSTASH_REDIS_REST_TOKEN=your_redis_rest_token_here
+GITHUB_TOKEN=optional_github_token
 ```
 
 ### 4. Free Tier Limits
@@ -39,10 +48,10 @@ UPSTASH_REDIS_REST_TOKEN=your_redis_rest_token_here
 
 ## How It Works
 
-- **GET `/api/[username]`**: Increments view count and returns SVG badge
+- **GET `/api/[username]`**: Returns the SVG badge; the count only increases for requests from GitHub's image proxy (`github-camo` User-Agent)
 - **Redis Key Format**: `profile_views:{username}`
-- **Automatic Fallback**: If Redis fails, falls back to manual increment
-- **Error Handling**: Graceful degradation with console logging
+- **Username Check**: New names are verified with the GitHub API and cached. Set `GITHUB_TOKEN` to raise the lookup limit from 60 to 5,000 per hour
+- **Error Handling**: Errors are logged and never reset a count
 
 ## Benefits Over File System
 
@@ -57,7 +66,7 @@ UPSTASH_REDIS_REST_TOKEN=your_redis_rest_token_here
 After setup, test your API:
 
 ```bash
-curl "http://localhost:3000/api/yourusername"
+curl -A "github-camo" "http://localhost:3000/api/yourusername"
 ```
 
 This should return an SVG badge with incremented view count.
