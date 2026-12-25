@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="36" viewBox="0 0 152 36" role="img" aria-label="Profile views: 12,847">
+  <title>Profile views: 12,847</title>
+  <defs><linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.5" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#e879f9"/>
+    </linearGradient></defs>
+  <style>
+    .blink { transform-box: fill-box; transform-origin: center; animation: blink 4.6s ease-in-out infinite; }
+    @keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.08); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect x="0.75" y="0.75" width="150.5" height="34.5" rx="17.25" fill="#0d1117" stroke="url(#accent)" stroke-width="1.5"/>
+  <circle cx="19" cy="18" r="12" fill="url(#accent)"/>
+  <g transform="translate(12.5 14)" fill="none" stroke="#0d1117" stroke-width="1.8" stroke-linejoin="round">
+    <g class="blink">
+      <path d="M1 7C3.5 2.8 6.5 1 10 1s6.5 1.8 9 6c-2.5 4.2-5.5 6-9 6s-6.5-1.8-9-6Z" transform="scale(0.65)"/>
+      <circle cx="6.5" cy="4.55" r="1.6"/>
+    </g>
+  </g>
+  <text x="40" y="23.5" font-family="ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', Helvetica, sans-serif" font-size="15" fill="#f0f6fc">
+    <tspan font-weight="700">12,847</tspan><tspan dx="6" font-size="12" fill="#8b949e">views</tspan>
+  </text>
+</svg>

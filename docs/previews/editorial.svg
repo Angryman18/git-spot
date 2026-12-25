@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="130" viewBox="0 0 260 130" role="img" aria-label="Profile views: 12,847">
+  <title>Profile views: 12,847</title>
+  <rect width="260" height="130" rx="4" fill="#f6f1e7"/>
+  <rect x="7" y="7" width="246" height="116" fill="none" stroke="#1c1917" stroke-width="0.8"/>
+  <rect x="10" y="10" width="240" height="110" fill="none" stroke="#1c1917" stroke-width="0.4"/>
+  <text x="130" y="34" text-anchor="middle" font-family="Georgia, 'Times New Roman', Times, serif" font-size="14" font-style="italic" fill="#44403c">The Profile Gazette</text>
+  <line x1="24" y1="44" x2="236" y2="44" stroke="#1c1917" stroke-width="0.6"/>
+  <text x="130" y="88" text-anchor="middle" font-family="Georgia, 'Times New Roman', Times, serif" font-size="46" fill="#1c1917">12,847</text>
+  <text x="130" y="110" text-anchor="middle" font-family="Georgia, 'Times New Roman', Times, serif" font-size="8.5" letter-spacing="2.6" fill="#57534e">VISITORS TO DATE</text>
+</svg>

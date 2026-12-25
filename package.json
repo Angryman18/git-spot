@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
-    "start": "next start"
+    "start": "next start",
+    "previews": "node scripts/previews.mjs"
   },
   "dependencies": {
     "@upstash/redis": "^1.35.3",

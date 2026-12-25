@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-label="Profile views: 12,847">
+  <title>Profile views: 12,847</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b0f54"/>
+      <stop offset="1" stop-color="#ab1f65"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe259"/>
+      <stop offset="1" stop-color="#ff4e8a"/>
+    </linearGradient>
+    <linearGradient id="chrome" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#a5f3fc"/>
+      <stop offset="0.52" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#f0abfc"/>
+    </linearGradient>
+    <filter id="haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+    <clipPath id="card"><rect width="300" height="120" rx="14"/></clipPath>
+    <clipPath id="ground"><rect y="80" width="300" height="40"/></clipPath>
+  </defs>
+  <style>
+    .rows { animation: rows 0.9s linear infinite; }
+    @keyframes rows { to { transform: translateY(8px); } }
+    .star { animation: twinkle 2.8s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: 0.15; } }
+    .haze { animation: haze 3s ease-in-out infinite; }
+    @keyframes haze { 50% { opacity: 0.35; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g clip-path="url(#card)">
+    <rect width="300" height="120" fill="url(#sky)"/>
+    <circle class="star" style="animation-delay:-0s" cx="120" cy="16" r="1.1" fill="#fff"/><circle class="star" style="animation-delay:-0.8s" cx="150" cy="34" r="1.1" fill="#fff"/><circle class="star" style="animation-delay:-1.6s" cx="175" cy="12" r="1.1" fill="#fff"/><circle class="star" style="animation-delay:-0.4s" cx="262" cy="18" r="1.1" fill="#fff"/><circle class="star" style="animation-delay:-1.2s" cx="288" cy="40" r="1.1" fill="#fff"/><circle class="star" style="animation-delay:-2s" cx="140" cy="52" r="1.1" fill="#fff"/><circle class="star" style="animation-delay:-2.4s" cx="205" cy="26" r="1.1" fill="#fff"/>
+    <circle class="haze" cx="230" cy="80" r="44" fill="#ff4e8a" opacity="0.7" filter="url(#haze)"/>
+    <circle cx="230" cy="80" r="40" fill="url(#sun)"/>
+    <rect x="180" y="56" width="100" height="1.5" fill="#2b0f54"/><rect x="180" y="63" width="100" height="2.5" fill="#2b0f54"/><rect x="180" y="69" width="100" height="3.5" fill="#2b0f54"/><rect x="180" y="74" width="100" height="4.5" fill="#2b0f54"/>
+    <rect y="80" width="300" height="40" fill="#160733"/>
+    <g stroke="#ff2bd6" stroke-opacity="0.7" stroke-width="1">
+      <line x1="82.5" y1="80" x2="-120" y2="120"/><line x1="97.5" y1="80" x2="-60" y2="120"/><line x1="112.5" y1="80" x2="0" y2="120"/><line x1="127.5" y1="80" x2="60" y2="120"/><line x1="142.5" y1="80" x2="120" y2="120"/><line x1="157.5" y1="80" x2="180" y2="120"/><line x1="172.5" y1="80" x2="240" y2="120"/><line x1="187.5" y1="80" x2="300" y2="120"/><line x1="202.5" y1="80" x2="360" y2="120"/><line x1="217.5" y1="80" x2="420" y2="120"/>
+      <g clip-path="url(#ground)"><g class="rows"><line x1="0" y1="80" x2="300" y2="80"/><line x1="0" y1="88" x2="300" y2="88"/><line x1="0" y1="96" x2="300" y2="96"/><line x1="0" y1="104" x2="300" y2="104"/><line x1="0" y1="112" x2="300" y2="112"/><line x1="0" y1="120" x2="300" y2="120"/></g></g>
+    </g>
+  </g>
+  <text x="20" y="28" font-family="'Arial Black', 'Helvetica Neue', Impact, Haettenschweiler, sans-serif" font-size="10" letter-spacing="4" fill="#67e8f9">PROFILE VIEWS</text>
+  <text x="18" y="70" font-family="'Arial Black', 'Helvetica Neue', Impact, Haettenschweiler, sans-serif" font-size="38" font-style="italic" fill="url(#chrome)" stroke="#ff2bd6" stroke-width="0.8">12,847</text>
+</svg>

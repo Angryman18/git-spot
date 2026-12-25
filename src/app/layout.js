@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import DevToolbar from "./DevToolbar";
+import Splash from "./Splash";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -28,6 +29,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${serif.variable}`}>
       <body>
+        <Splash />
         {children}
         <DevToolbar />
       </body>

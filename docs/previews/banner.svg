@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="160" viewBox="0 0 520 160" role="img" aria-label="Profile views: 12,847">
+  <title>Profile views: 12,847</title>
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.5" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#e879f9"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="0.55" stop-color="#0b0f1a"/>
+      <stop offset="1" stop-color="#2e1065"/>
+    </linearGradient>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop offset="0" stop-color="#818cf8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#818cf8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" x2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.25" stop-color="#818cf8"/>
+      <stop offset="0.5" stop-color="#e879f9"/>
+      <stop offset="0.75" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    </pattern>
+    <clipPath id="card"><rect width="520" height="160" rx="20"/></clipPath>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .pulse { animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: 0.25; } }
+    .wave { animation: wave 6s linear infinite; }
+    .wave-back { animation: wave 10s linear infinite; }
+    @keyframes wave { to { transform: translateX(-260px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g clip-path="url(#card)">
+    <rect width="520" height="160" fill="url(#bg)"/>
+    <rect x="300" width="220" height="160" fill="url(#dots)"/>
+    <g class="wave-back" opacity="0.55">
+      <path d="M-260 126 Q-195 110 -130 126 T0 126 Q65 110 130 126 T260 126 Q325 110 390 126 T520 126 Q585 110 650 126 T780 126 L780 160 L-260 160Z" fill="url(#area)"/>
+      <path d="M-260 126 Q-195 110 -130 126 T0 126 Q65 110 130 126 T260 126 Q325 110 390 126 T520 126 Q585 110 650 126 T780 126" fill="none" stroke="#818cf8" stroke-opacity="0.6" stroke-width="1.5"/>
+    </g>
+    <g class="wave">
+      <path d="M-260 134 Q-195 114 -130 134 T0 134 Q65 114 130 134 T260 134 Q325 114 390 134 T520 134 Q585 114 650 134 T780 134 L780 160 L-260 160Z" fill="url(#area)"/>
+      <path d="M-260 134 Q-195 114 -130 134 T0 134 Q65 114 130 134 T260 134 Q325 114 390 134 T520 134 Q585 114 650 134 T780 134" fill="none" stroke="url(#line)" stroke-width="2.5"/>
+    </g>
+  </g>
+  <rect x="0.75" y="0.75" width="518.5" height="158.5" rx="19.5" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5"/>
+  <g transform="translate(32 30)" fill="none" stroke="url(#accent)" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M1 7C3.5 2.8 6.5 1 10 1s6.5 1.8 9 6c-2.5 4.2-5.5 6-9 6s-6.5-1.8-9-6Z"/>
+    <circle cx="10" cy="7" r="2.8"/>
+  </g>
+  <text x="60" y="41" font-size="12" font-weight="600" letter-spacing="3" fill="#a5b4fc">PROFILE VIEWS</text>
+  <rect x="428" y="24" width="64" height="24" rx="12" fill="#052e16" stroke="#34d399" stroke-opacity="0.5"/>
+  <circle class="pulse" cx="444" cy="36" r="4" fill="#34d399"/>
+  <text x="454" y="40.5" font-size="11" font-weight="700" letter-spacing="1.5" fill="#6ee7b7">LIVE</text>
+  <text x="30" y="112" font-size="68" font-weight="800" letter-spacing="-1.5" fill="#f8fafc">12,847</text>
+</svg>

@@ -3,7 +3,7 @@ import SnippetForm from "./SnippetForm";
 import StyleGallery from "./StyleGallery";
 import styles from "./page.module.css";
 
-const REPO = "https://github.com/Angryman18/github-profile-views";
+const REPO = "https://github.com/Angryman18/git-spot";
 
 // rendered from the real generator, so the preview never drifts or counts a view
 const preview = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(generateSVG(12847))}`;

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="176" viewBox="0 0 210 176" role="img" aria-label="Profile views: 12,847">
+  <title>Profile views: 12,847</title>
+  <path d="M0 0H210V168L205 176L200 168L195 176L190 168L185 176L180 168L175 176L170 168L165 176L160 168L155 176L150 168L145 176L140 168L135 176L130 168L125 176L120 168L115 176L110 168L105 176L100 168L95 176L90 168L85 176L80 168L75 176L70 168L65 176L60 168L55 176L50 168L45 176L40 168L35 176L30 168L25 176L20 168L15 176L10 168L5 176L0 168Z" fill="#fbfaf5"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" fill="#27272a">
+    <text x="105" y="24" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="2">PROFILE RECEIPT</text>
+    <text x="105" y="38" text-anchor="middle" font-size="8" fill="#71717a">#0001 · OPEN 24/7</text>
+    <line x1="14" y1="48" x2="196" y2="48" stroke="#a1a1aa" stroke-dasharray="3 3"/>
+    <text x="14" y="66" font-size="10">VISITORS</text><text x="196" y="66" text-anchor="end" font-size="10">12,847</text>
+    <text x="14" y="80" font-size="10" fill="#71717a">SIGN-UP FEE</text><text x="196" y="80" text-anchor="end" font-size="10" fill="#71717a">0.00</text>
+    <line x1="14" y1="90" x2="196" y2="90" stroke="#a1a1aa" stroke-dasharray="3 3"/>
+    <text x="14" y="112" font-size="12" font-weight="700">TOTAL VIEWS</text>
+    <text x="196" y="112" text-anchor="end" font-size="15" font-weight="700">12,847</text>
+    <text x="105" y="130" text-anchor="middle" font-size="7.5" fill="#71717a">THANK YOU FOR VISITING</text>
+  </g>
+  <rect x="40" y="138" width="2" height="18" fill="#27272a"/><rect x="45" y="138" width="3" height="18" fill="#27272a"/><rect x="51" y="138" width="1" height="18" fill="#27272a"/><rect x="56" y="138" width="3" height="18" fill="#27272a"/><rect x="62" y="138" width="2" height="18" fill="#27272a"/><rect x="67" y="138" width="1" height="18" fill="#27272a"/><rect x="73" y="138" width="2" height="18" fill="#27272a"/><rect x="78" y="138" width="2" height="18" fill="#27272a"/><rect x="84" y="138" width="1" height="18" fill="#27272a"/><rect x="90" y="138" width="1" height="18" fill="#27272a"/><rect x="95" y="138" width="1" height="18" fill="#27272a"/><rect x="99" y="138" width="2" height="18" fill="#27272a"/><rect x="106" y="138" width="1" height="18" fill="#27272a"/><rect x="111" y="138" width="1" height="18" fill="#27272a"/><rect x="117" y="138" width="1" height="18" fill="#27272a"/><rect x="121" y="138" width="2" height="18" fill="#27272a"/><rect x="126" y="138" width="3" height="18" fill="#27272a"/><rect x="133" y="138" width="1" height="18" fill="#27272a"/>
+</svg>

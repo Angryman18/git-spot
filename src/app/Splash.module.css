@@ -1,0 +1,223 @@
+/* Timeline (2.4s run, then a 0.55s exit):
+   0.00 tile pops in
+   0.35 the branch line draws out from the centre: the eye, closed
+   0.85 the eye opens, the glint lights up
+   1.50 blink · 1.85 blink
+   2.05 glance left, right
+   2.40 splash fades away */
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  animation: exit 0.55s cubic-bezier(0.65, 0, 0.35, 1) 2.4s forwards;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.glow {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  width: 260px;
+  height: 260px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.45), rgba(232, 121, 249, 0.12) 45%, transparent 70%);
+  filter: blur(18px);
+  opacity: 0;
+  animation: glow 2.4s ease-out forwards;
+}
+
+.logo {
+  position: relative;
+  overflow: visible;
+  filter: drop-shadow(0 14px 40px rgba(129, 140, 248, 0.5));
+}
+
+.logo * {
+  transform-box: view-box;
+  transform-origin: 32px 32px;
+}
+
+.tile {
+  animation: tile 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* the whole line art unrolls sideways from the middle */
+.art {
+  animation: draw 0.5s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both;
+}
+
+/* eyelid: squashing the almond flat turns it back into the branch line */
+.eye {
+  animation: blink 2.4s linear both;
+}
+
+.iris {
+  animation: glance 2.4s ease-in-out both;
+}
+
+.glint {
+  transform-origin: 33.9px 30.1px;
+  animation: glint 2.4s ease-out both;
+}
+
+.word {
+  position: relative;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  animation: word 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.95s both;
+}
+
+.accent {
+  background: var(--accent);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@keyframes tile {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes draw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes blink {
+  0%,
+  35% {
+    transform: scaleY(0.03);
+    animation-timing-function: cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  52%,
+  62% {
+    transform: scaleY(1);
+    animation-timing-function: ease-in;
+  }
+  65% {
+    transform: scaleY(0.03);
+    animation-timing-function: ease-out;
+  }
+  70%,
+  76% {
+    transform: scaleY(1);
+    animation-timing-function: ease-in;
+  }
+  79% {
+    transform: scaleY(0.03);
+    animation-timing-function: ease-out;
+  }
+  84%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes glance {
+  0%,
+  85% {
+    transform: none;
+  }
+  89%,
+  92% {
+    transform: translateX(-3.5px);
+  }
+  96%,
+  98% {
+    transform: translateX(3px);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes glint {
+  0%,
+  44% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  52% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+  58%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes glow {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes exit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    display: none;
+  }
+}

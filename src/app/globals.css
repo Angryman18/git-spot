@@ -53,3 +53,8 @@ a {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* scroll lock while the intro splash plays (see Splash.js) */
+html.gs-splashing {
+  overflow: hidden;
+}

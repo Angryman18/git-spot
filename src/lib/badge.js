@@ -12,6 +12,11 @@ const EYE = "M1 7C3.5 2.8 6.5 1 10 1s6.5 1.8 9 6c-2.5 4.2-5.5 6-9 6s-6.5-1.8-9-6
 
 const NO_MOTION = "@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }";
 
+// the eye closes, opens, then stays open for about four seconds; wrap only the
+// eye shapes in .blink, since a CSS transform replaces a transform attribute
+const BLINK = `.blink { transform-box: fill-box; transform-origin: center; animation: blink 4.6s ease-in-out infinite; }
+    @keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.08); } }`;
+
 function svg(width, height, value, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Profile views: ${value}">
   <title>Profile views: ${value}</title>
@@ -48,14 +53,17 @@ function aurora(value) {
     text { font-family: ${SANS}; }
     .pulse { animation: pulse 2s ease-in-out infinite; }
     @keyframes pulse { 50% { opacity: 0.25; } }
+    ${BLINK}
     ${NO_MOTION}
   </style>
   <rect x="1" y="1" width="238" height="108" rx="17" fill="url(#bg)"/>
   <circle cx="210" cy="105" r="90" fill="url(#glow)" clip-path="url(#card)"/>
   <rect x="1" y="1" width="238" height="108" rx="17" fill="none" stroke="url(#accent)" stroke-width="1.5" stroke-opacity="0.75"/>
   <g transform="translate(20 20)" fill="none" stroke="url(#accent)" stroke-width="1.7" stroke-linejoin="round">
-    <path d="${EYE}"/>
-    <circle cx="10" cy="7" r="2.8"/>
+    <g class="blink">
+      <path d="${EYE}"/>
+      <circle cx="10" cy="7" r="2.8"/>
+    </g>
   </g>
   <text x="47" y="31" font-size="11" font-weight="600" letter-spacing="2.2" fill="#94a3b8">PROFILE VIEWS</text>
   <circle class="pulse" cx="216" cy="27" r="3.5" fill="#34d399"/>
@@ -98,11 +106,17 @@ function pill(value) {
   const valueW = Math.ceil(value.length * 9);
   const w = 40 + valueW + 6 + 38 + 14;
   return svg(w, 36, value, `  <defs>${ACCENT}</defs>
+  <style>
+    ${BLINK}
+    ${NO_MOTION}
+  </style>
   <rect x="0.75" y="0.75" width="${w - 1.5}" height="34.5" rx="17.25" fill="#0d1117" stroke="url(#accent)" stroke-width="1.5"/>
   <circle cx="19" cy="18" r="12" fill="url(#accent)"/>
   <g transform="translate(12.5 14)" fill="none" stroke="#0d1117" stroke-width="1.8" stroke-linejoin="round">
-    <path d="${EYE}" transform="scale(0.65)"/>
-    <circle cx="6.5" cy="4.55" r="1.6"/>
+    <g class="blink">
+      <path d="${EYE}" transform="scale(0.65)"/>
+      <circle cx="6.5" cy="4.55" r="1.6"/>
+    </g>
   </g>
   <text x="40" y="23.5" font-family="${ROUNDED}" font-size="15" fill="#f0f6fc">
     <tspan font-weight="700">${value}</tspan><tspan dx="6" font-size="12" fill="#8b949e">views</tspan>
@@ -180,19 +194,37 @@ function neon(value) {
 
 function odometer(value, count) {
   const digits = String(Math.max(0, Math.floor(count))).padStart(6, "0");
+  const first = digits.search(/[1-9]/);
+  const lead = first === -1 ? digits.length : first; // padding zeros stay still
   const cell = 30;
   const gap = 5;
+  const H = 42;
   const w = 32 + digits.length * (cell + gap) - gap;
+  const rolls = new Set();
   const cells = [...digits]
     .map((d, i) => {
       const x = 16 + i * (cell + gap);
+      // each real digit rolls up from 0; a 0 rolls a full turn back to 0
+      const k = i < lead ? 0 : Number(d) === 0 ? 10 : Number(d);
+      if (k) rolls.add(k);
+      const strip = Array.from(
+        { length: k + 1 },
+        (_, n) => `<text x="${cell / 2}" y="${31 + n * H}" text-anchor="middle" font-family="${MONO}" font-size="26" font-weight="700" fill="#fafafa">${n % 10}</text>`,
+      ).join("");
       return `<g transform="translate(${x} 30)">
-    <rect width="${cell}" height="42" rx="5" fill="url(#flap)"/>
-    <text x="${cell / 2}" y="31" text-anchor="middle" font-family="${MONO}" font-size="26" font-weight="700" fill="#fafafa">${d}</text>
+    <rect width="${cell}" height="${H}" rx="5" fill="url(#flap)"/>
+    <g clip-path="url(#window)"><g${k ? ` class="r${k}" style="animation-delay:${(i * 0.12).toFixed(2)}s"` : ""}>${strip}</g></g>
     <rect y="20.5" width="${cell}" height="1.2" fill="#09090b"/>
   </g>`;
     })
     .join("\n  ");
+  // the resting state is the final position, so the count is right without motion
+  const css = [...rolls]
+    .map(
+      (k) => `.r${k} { transform: translateY(-${k * H}px); animation: r${k} 9s cubic-bezier(0.25, 0.8, 0.25, 1) infinite backwards; }
+    @keyframes r${k} { 0% { transform: translateY(0); } 28%, 100% { transform: translateY(-${k * H}px); } }`,
+    )
+    .join("\n    ");
   return svg(w, 86, value, `  <defs>
     <linearGradient id="flap" x2="0" y2="1">
       <stop offset="0" stop-color="#3f3f46"/>
@@ -200,7 +232,12 @@ function odometer(value, count) {
       <stop offset="0.5" stop-color="#1f1f23"/>
       <stop offset="1" stop-color="#2e2e33"/>
     </linearGradient>
+    <clipPath id="window"><rect width="${cell}" height="${H}" rx="5"/></clipPath>
   </defs>
+  <style>
+    ${css}
+    ${NO_MOTION}
+  </style>
   <rect width="${w}" height="86" rx="10" fill="#18181b"/>
   <circle cx="20" cy="16" r="3" fill="#f59e0b"/>
   <text x="29" y="19.5" font-family="${MONO}" font-size="10" letter-spacing="2" fill="#a1a1aa">PROFILE VIEWS</text>
@@ -238,7 +275,15 @@ function ring(value) {
 
 function banner(value) {
   const size = fit(68, 600, value);
-  const line = "M0 136 C60 132 90 144 140 128 S230 110 280 118 S380 96 430 100 S500 74 520 68";
+  // a periodic wave (one hump up, one down every 260px), drawn wider than the
+  // card so sliding it left by one period loops without a seam
+  const wave = (y, amp) => {
+    let d = `M-260 ${y}`;
+    for (let x = -260; x < 780; x += 260) d += ` Q${x + 65} ${y - 2 * amp} ${x + 130} ${y} T${x + 260} ${y}`;
+    return d;
+  };
+  const front = wave(134, 10);
+  const back = wave(126, 8);
   return svg(520, 160, value, `  <defs>
     ${ACCENT}
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -250,6 +295,13 @@ function banner(value) {
       <stop offset="0" stop-color="#818cf8" stop-opacity="0.35"/>
       <stop offset="1" stop-color="#818cf8" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="line" x1="0" x2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.25" stop-color="#818cf8"/>
+      <stop offset="0.5" stop-color="#e879f9"/>
+      <stop offset="0.75" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
     <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.08"/>
     </pattern>
@@ -259,13 +311,22 @@ function banner(value) {
     text { font-family: ${SANS}; }
     .pulse { animation: pulse 2s ease-in-out infinite; }
     @keyframes pulse { 50% { opacity: 0.25; } }
+    .wave { animation: wave 6s linear infinite; }
+    .wave-back { animation: wave 10s linear infinite; }
+    @keyframes wave { to { transform: translateX(-260px); } }
     ${NO_MOTION}
   </style>
   <g clip-path="url(#card)">
     <rect width="520" height="160" fill="url(#bg)"/>
     <rect x="300" width="220" height="160" fill="url(#dots)"/>
-    <path d="${line} L520 160 L0 160Z" fill="url(#area)"/>
-    <path d="${line}" fill="none" stroke="url(#accent)" stroke-width="2.5"/>
+    <g class="wave-back" opacity="0.55">
+      <path d="${back} L780 160 L-260 160Z" fill="url(#area)"/>
+      <path d="${back}" fill="none" stroke="#818cf8" stroke-opacity="0.6" stroke-width="1.5"/>
+    </g>
+    <g class="wave">
+      <path d="${front} L780 160 L-260 160Z" fill="url(#area)"/>
+      <path d="${front}" fill="none" stroke="url(#line)" stroke-width="2.5"/>
+    </g>
   </g>
   <rect x="0.75" y="0.75" width="518.5" height="158.5" rx="19.5" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5"/>
   <g transform="translate(32 30)" fill="none" stroke="url(#accent)" stroke-width="1.7" stroke-linejoin="round">
@@ -285,21 +346,46 @@ const SLAB = "Rockwell, 'Roboto Slab', 'Courier New', serif";
 
 function glass(value) {
   const size = fit(40, 300, value);
-  return svg(260, 110, value, `  <defs>
+  // a 10px margin leaves room for the glow that runs around the card
+  const card = `x="10" y="10" width="260" height="110" rx="20"`;
+  const spinner = `<rect class="spin" x="-80" y="-110" width="440" height="350" fill="url(#ring)"/>`;
+  return svg(280, 130, value, `  <defs>
     <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
-    <clipPath id="card"><rect width="260" height="110" rx="20"/></clipPath>
+    <filter id="glow" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+    <linearGradient id="ring" x1="0" x2="1">
+      <stop offset="0" stop-color="#f472b6"/>
+      <stop offset="0.35" stop-color="#38bdf8"/>
+      <stop offset="0.65" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#fb923c"/>
+    </linearGradient>
+    <clipPath id="card"><rect ${card}/></clipPath>
+    <mask id="edge" maskUnits="userSpaceOnUse" x="0" y="0" width="280" height="130"><rect ${card} fill="none" stroke="#fff" stroke-width="2.5"/></mask>
+    <mask id="halo" maskUnits="userSpaceOnUse" x="0" y="0" width="280" height="130"><rect ${card} fill="none" stroke="#fff" stroke-width="8"/></mask>
   </defs>
+  <style>
+    .spin { transform-origin: 140px 65px; animation: spin 5s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .b1 { animation: d1 7s ease-in-out infinite alternate; }
+    .b2 { animation: d2 9s ease-in-out infinite alternate; }
+    .b3 { animation: d3 8s ease-in-out infinite alternate; }
+    @keyframes d1 { to { transform: translate(40px, 20px); } }
+    @keyframes d2 { to { transform: translate(-50px, 25px); } }
+    @keyframes d3 { to { transform: translate(-30px, -30px); } }
+    ${NO_MOTION}
+  </style>
+  <g filter="url(#glow)" opacity="0.8"><g mask="url(#halo)">${spinner}</g></g>
   <g clip-path="url(#card)">
-    <rect width="260" height="110" fill="#1e1b4b"/>
+    <rect ${card} fill="#1e1b4b"/>
     <g filter="url(#blur)">
-      <circle cx="40" cy="20" r="46" fill="#f472b6"/>
-      <circle cx="220" cy="30" r="44" fill="#38bdf8"/>
-      <circle cx="150" cy="110" r="50" fill="#fb923c"/>
+      <circle class="b1" cx="50" cy="30" r="46" fill="#f472b6"/>
+      <circle class="b2" cx="230" cy="40" r="44" fill="#38bdf8"/>
+      <circle class="b3" cx="160" cy="120" r="50" fill="#fb923c"/>
     </g>
-    <rect x="12" y="12" width="236" height="86" rx="14" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.45"/>
+    <rect x="22" y="22" width="236" height="86" rx="14" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.45"/>
   </g>
-  <text x="28" y="38" font-family="${SANS}" font-size="12" font-weight="600" fill="#ffffff" fill-opacity="0.85">Profile views</text>
-  <text x="27" y="${80 - (40 - size) / 3}" font-family="${SANS}" font-size="${size}" font-weight="700" letter-spacing="-1" fill="#ffffff">${value}</text>`);
+  <g mask="url(#edge)">${spinner}</g>
+  <text x="38" y="48" font-family="${SANS}" font-size="12" font-weight="600" fill="#ffffff" fill-opacity="0.85">Profile views</text>
+  <text x="37" y="${90 - (40 - size) / 3}" font-family="${SANS}" font-size="${size}" font-weight="700" letter-spacing="-1" fill="#ffffff">${value}</text>`);
 }
 
 // ---- 12. Retro: synthwave sunset with a striped sun -----------------------
@@ -307,8 +393,15 @@ function glass(value) {
 function retro(value) {
   const size = fit(42, 230, value);
   const stripes = [56, 63, 69, 74].map((y, i) => `<rect x="180" y="${y}" width="100" height="${1.5 + i}" fill="#2b0f54"/>`).join("");
-  const floor = [-120, -60, 0, 60, 120, 180, 240, 300, 360, 420]
+  const rays = [-120, -60, 0, 60, 120, 180, 240, 300, 360, 420]
     .map((x) => `<line x1="${150 + (x - 150) * 0.25}" y1="80" x2="${x}" y2="120"/>`)
+    .join("");
+  // horizontal floor lines that scroll toward the viewer, one gap per loop
+  const rows = [0, 1, 2, 3, 4, 5].map((k) => `<line x1="0" y1="${80 + k * 8}" x2="300" y2="${80 + k * 8}"/>`).join("");
+  const stars = [
+    [120, 16, 0], [150, 34, 0.8], [175, 12, 1.6], [262, 18, 0.4], [288, 40, 1.2], [140, 52, 2], [205, 26, 2.4],
+  ]
+    .map(([x, y, d]) => `<circle class="star" style="animation-delay:-${d}s" cx="${x}" cy="${y}" r="1.1" fill="#fff"/>`)
     .join("");
   return svg(300, 120, value, `  <defs>
     <linearGradient id="sky" x2="0" y2="1">
@@ -325,16 +418,29 @@ function retro(value) {
       <stop offset="0.52" stop-color="#7c3aed"/>
       <stop offset="1" stop-color="#f0abfc"/>
     </linearGradient>
+    <filter id="haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
     <clipPath id="card"><rect width="300" height="120" rx="14"/></clipPath>
+    <clipPath id="ground"><rect y="80" width="300" height="40"/></clipPath>
   </defs>
+  <style>
+    .rows { animation: rows 0.9s linear infinite; }
+    @keyframes rows { to { transform: translateY(8px); } }
+    .star { animation: twinkle 2.8s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: 0.15; } }
+    .haze { animation: haze 3s ease-in-out infinite; }
+    @keyframes haze { 50% { opacity: 0.35; } }
+    ${NO_MOTION}
+  </style>
   <g clip-path="url(#card)">
     <rect width="300" height="120" fill="url(#sky)"/>
+    ${stars}
+    <circle class="haze" cx="230" cy="80" r="44" fill="#ff4e8a" opacity="0.7" filter="url(#haze)"/>
     <circle cx="230" cy="80" r="40" fill="url(#sun)"/>
     ${stripes}
     <rect y="80" width="300" height="40" fill="#160733"/>
     <g stroke="#ff2bd6" stroke-opacity="0.7" stroke-width="1">
-      ${floor}
-      <line x1="0" y1="86" x2="300" y2="86"/><line x1="0" y1="95" x2="300" y2="95"/><line x1="0" y1="108" x2="300" y2="108"/>
+      ${rays}
+      <g clip-path="url(#ground)"><g class="rows">${rows}</g></g>
     </g>
   </g>
   <text x="20" y="28" font-family="${DISPLAY}" font-size="10" letter-spacing="4" fill="#67e8f9">PROFILE VIEWS</text>
@@ -387,12 +493,17 @@ function pixel(value) {
   const label = pixelText("VIEWS", 24, 18, 3, "#94b0c2");
   const shadow = pixelText(value, 24 + px / 2, 44 + px / 2, px, "#b13e53");
   const digits = pixelText(value, 24, 44, px, "#ffcd75");
-  return svg(w, h, value, `  <rect x="6" y="6" width="${w - 12}" height="${h - 12}" fill="#1a1c2c"/>
+  return svg(w, h, value, `  <style>
+    .dot { animation: flash 1s steps(1) infinite; }
+    @keyframes flash { 50% { opacity: 0; } }
+    ${NO_MOTION}
+  </style>
+  <rect x="6" y="6" width="${w - 12}" height="${h - 12}" fill="#1a1c2c"/>
   <g fill="#566c86">
     <rect x="6" y="0" width="${w - 12}" height="6"/><rect x="6" y="${h - 6}" width="${w - 12}" height="6"/>
     <rect x="0" y="6" width="6" height="${h - 12}"/><rect x="${w - 6}" y="6" width="6" height="${h - 12}"/>
   </g>
-  <rect x="${w - 30}" y="18" width="6" height="6" fill="#38b764"/>
+  <rect class="dot" x="${w - 30}" y="18" width="6" height="6" fill="#38b764"/>
   ${label.svg}
   ${shadow.svg}
   ${digits.svg}`);
@@ -442,11 +553,15 @@ function stamp(value) {
   return svg(w, h, value, `  <defs>
     <mask id="perf"><rect width="${w}" height="${h}" fill="#fff"/><g fill="#000">${holes.join("")}</g></mask>
   </defs>
+  <style>
+    ${BLINK}
+    ${NO_MOTION}
+  </style>
   <rect width="${w}" height="${h}" fill="#fdf8ee" mask="url(#perf)"/>
   <rect x="14" y="14" width="${w - 28}" height="${h - 28}" fill="#0f766e"/>
   <rect x="20" y="20" width="${w - 40}" height="${h - 40}" fill="none" stroke="#fdf8ee" stroke-opacity="0.5" stroke-width="0.8"/>
   <g transform="translate(${w / 2 - 15} 46) scale(1.5)" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-linejoin="round">
-    <path d="${EYE}"/><circle cx="10" cy="7" r="2.8"/>
+    <g class="blink"><path d="${EYE}"/><circle cx="10" cy="7" r="2.8"/></g>
   </g>
   <text x="${w / 2}" y="${112 - (34 - size) / 3}" text-anchor="middle" font-family="${SERIF}" font-size="${size}" font-weight="700" fill="#fdf8ee">${value}</text>
   <text x="${w / 2}" y="134" text-anchor="middle" font-family="${SERIF}" font-size="11" font-style="italic" fill="#fde68a">profile views</text>
@@ -497,10 +612,28 @@ function blueprint(value) {
     <pattern id="coarse" width="50" height="50" patternUnits="userSpaceOnUse">
       <path d="M50 0H0V50" fill="none" stroke="#fff" stroke-opacity="0.16"/>
     </pattern>
+    <linearGradient id="scan" x1="0" x2="1">
+      <stop offset="0" stop-color="#bae6fd" stop-opacity="0"/>
+      <stop offset="0.85" stop-color="#bae6fd" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e0f2fe" stop-opacity="0.7"/>
+    </linearGradient>
+    <clipPath id="card"><rect width="300" height="120" rx="6"/></clipPath>
   </defs>
-  <rect width="300" height="120" rx="6" fill="#1d4e89"/>
-  <rect width="300" height="120" rx="6" fill="url(#fine)"/>
-  <rect width="300" height="120" rx="6" fill="url(#coarse)"/>
+  <style>
+    .pan { animation: pan 10s linear infinite; }
+    @keyframes pan { to { transform: translate(-50px, -50px); } }
+    .scan { animation: scan 4.5s ease-in-out infinite; }
+    @keyframes scan { 0% { transform: translateX(0); } 100% { transform: translateX(330px); } }
+    ${NO_MOTION}
+  </style>
+  <g clip-path="url(#card)">
+    <rect width="300" height="120" fill="#1d4e89"/>
+    <g class="pan">
+      <rect width="350" height="170" fill="url(#fine)"/>
+      <rect width="350" height="170" fill="url(#coarse)"/>
+    </g>
+    <rect class="scan" x="-30" y="0" width="30" height="120" fill="url(#scan)"/>
+  </g>
   <rect x="8" y="8" width="284" height="104" fill="none" stroke="#e0f2fe" stroke-width="0.8"/>
   <g font-family="${MONO}" fill="#e0f2fe">
     <text x="18" y="26" font-size="9" letter-spacing="1.5">FIG. 01 — PROFILE VIEWS</text>
@@ -520,12 +653,17 @@ function blueprint(value) {
 
 function brutal(value) {
   const size = fit(46, 300, value);
-  return svg(266, 106, value, `  <rect x="8" y="8" width="256" height="96" fill="#111"/>
+  return svg(266, 106, value, `  <style>
+    .tag { animation: tag 4s steps(1) infinite; }
+    @keyframes tag { 0% { fill: #ff6b9d; } 25% { fill: #5ce1e6; } 50% { fill: #7ed957; } 75% { fill: #ffbd59; } }
+    ${NO_MOTION}
+  </style>
+  <rect x="8" y="8" width="256" height="96" fill="#111"/>
   <rect x="1.5" y="1.5" width="256" height="96" fill="#ffde59" stroke="#111" stroke-width="3"/>
   <rect x="16" y="16" width="70" height="20" fill="#111"/>
   <text x="51" y="30.5" text-anchor="middle" font-family="${DISPLAY}" font-size="11" letter-spacing="1.5" fill="#ffde59">VIEWS</text>
   <g transform="rotate(8 220 26)">
-    <rect x="192" y="14" width="56" height="24" fill="#ff6b9d" stroke="#111" stroke-width="2.5"/>
+    <rect class="tag" x="192" y="14" width="56" height="24" fill="#ff6b9d" stroke="#111" stroke-width="2.5"/>
     <text x="220" y="31" text-anchor="middle" font-family="${DISPLAY}" font-size="11" fill="#111">LIVE!</text>
   </g>
   <text x="15" y="${84 - (46 - size) / 3}" font-family="${DISPLAY}" font-size="${size}" letter-spacing="-1" fill="#111">${value}</text>`);
@@ -596,13 +734,20 @@ function graph(value) {
   const cells = [];
   for (let c = 0; c < cols; c++) {
     for (let r = 0; r < 5; r++) {
-      // a fixed pattern that rises to the right, so the badge never flickers
+      // a fixed pattern that rises to the right, the same on every load
       const level = Math.min(4, Math.max(0, Math.floor(((c * 7 + r * 11) % 9) / 3 + c / 4)));
-      cells.push(`<rect x="${168 + c * 10}" y="${26 + r * 12}" width="8" height="10" rx="2" fill="${levels[level]}"/>`);
+      // a shimmer that sweeps left to right, forever
+      const delay = (c * 0.18 + r * 0.06).toFixed(2);
+      cells.push(`<rect class="cell" style="animation-delay:-${delay}s" x="${168 + c * 10}" y="${26 + r * 12}" width="8" height="10" rx="2" fill="${levels[level]}"/>`);
     }
   }
   const size = fit(34, 190, value);
-  return svg(300, 100, value, `  <rect width="300" height="100" rx="12" fill="#0d1117"/>
+  return svg(300, 100, value, `  <style>
+    .cell { animation: shimmer 2.4s ease-in-out infinite; }
+    @keyframes shimmer { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    ${NO_MOTION}
+  </style>
+  <rect width="300" height="100" rx="12" fill="#0d1117"/>
   <rect x="0.5" y="0.5" width="299" height="99" rx="11.5" fill="none" stroke="#30363d"/>
   <text x="18" y="32" font-family="${SANS}" font-size="11" fill="#8b949e">Profile views</text>
   <text x="17" y="${70 - (34 - size) / 3}" font-family="${SANS}" font-size="${size}" font-weight="600" fill="#e6edf3">${value}</text>
@@ -622,7 +767,7 @@ export const STYLES = [
   { id: "odometer", name: "Odometer", size: "~240 × 86", font: "Monospace", render: odometer },
   { id: "ring", name: "Ring", size: "150 × 150", font: "Rounded", render: ring },
   { id: "banner", name: "Banner", size: "520 × 160", font: "System sans", render: banner },
-  { id: "glass", name: "Glass", size: "260 × 110", font: "System sans", render: glass },
+  { id: "glass", name: "Glass", size: "280 × 130", font: "System sans", render: glass },
   { id: "retro", name: "Retro", size: "300 × 120", font: "Arial Black italic", render: retro },
   { id: "pixel", name: "Pixel", size: "~150 × 96", font: "Bitmap (drawn)", render: pixel },
   { id: "receipt", name: "Receipt", size: "210 × 176", font: "Monospace", render: receipt },

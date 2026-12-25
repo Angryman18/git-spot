@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-label="Profile views: 12,847">
+  <title>Profile views: 12,847</title>
+  <defs>
+    <pattern id="fine" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M10 0H0V10" fill="none" stroke="#fff" stroke-opacity="0.08"/>
+    </pattern>
+    <pattern id="coarse" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#fff" stroke-opacity="0.16"/>
+    </pattern>
+    <linearGradient id="scan" x1="0" x2="1">
+      <stop offset="0" stop-color="#bae6fd" stop-opacity="0"/>
+      <stop offset="0.85" stop-color="#bae6fd" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e0f2fe" stop-opacity="0.7"/>
+    </linearGradient>
+    <clipPath id="card"><rect width="300" height="120" rx="6"/></clipPath>
+  </defs>
+  <style>
+    .pan { animation: pan 10s linear infinite; }
+    @keyframes pan { to { transform: translate(-50px, -50px); } }
+    .scan { animation: scan 4.5s ease-in-out infinite; }
+    @keyframes scan { 0% { transform: translateX(0); } 100% { transform: translateX(330px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g clip-path="url(#card)">
+    <rect width="300" height="120" fill="#1d4e89"/>
+    <g class="pan">
+      <rect width="350" height="170" fill="url(#fine)"/>
+      <rect width="350" height="170" fill="url(#coarse)"/>
+    </g>
+    <rect class="scan" x="-30" y="0" width="30" height="120" fill="url(#scan)"/>
+  </g>
+  <rect x="8" y="8" width="284" height="104" fill="none" stroke="#e0f2fe" stroke-width="0.8"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" fill="#e0f2fe">
+    <text x="18" y="26" font-size="9" letter-spacing="1.5">FIG. 01 — PROFILE VIEWS</text>
+    <text x="282" y="26" text-anchor="end" font-size="8" fill-opacity="0.7">SCALE 1:1</text>
+    <text x="22" y="76" font-size="44" fill="none" stroke="#e0f2fe" stroke-width="1.1">12,847</text>
+  </g>
+  <g stroke="#e0f2fe" stroke-width="0.8" fill="none">
+    <path d="M22 90V98M185.68 90V98M22 94H185.68"/>
+    <path d="M26 92 22 94 26 96M181.68 92 185.68 94 181.68 96"/>
+    <path d="M276 92v12M270 98h12"/>
+  </g>
+  <rect x="85.84" y="89" width="36" height="10" fill="#1d4e89"/>
+  <text x="103.84" y="97" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8" fill="#e0f2fe">views</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="20" viewBox="0 0 102 20" role="img" aria-label="Profile views: 12,847">
+  <title>Profile views: 12,847</title>
+  <defs>
+    <linearGradient id="shine" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset="1" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="val" x1="0" x2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#db2777"/>
+    </linearGradient>
+    <clipPath id="r"><rect width="102" height="20" rx="4"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="48" height="20" fill="#30363d"/>
+    <rect x="48" width="54" height="20" fill="url(#val)"/>
+    <rect width="102" height="20" fill="url(#shine)"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana, Geneva, 'DejaVu Sans', sans-serif" font-size="11">
+    <text x="24" y="15" fill="#010101" fill-opacity=".3">views</text>
+    <text x="24" y="14">views</text>
+    <text x="75" y="15" fill="#010101" fill-opacity=".3">12,847</text>
+    <text x="75" y="14" font-weight="bold">12,847</text>
+  </g>
+</svg>
