@@ -11,16 +11,47 @@
       <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
   </defs>
+  <style>
+    /* The eye outline and iris morph their own geometry (SMIL), so the lines keep
+       their weight at any size. Only the filled glint is squashed with CSS. */
+    .lid-open, .lid-blink, .iris { transform-box: view-box; transform-origin: 32px 32px; }
+    .lid-open { animation: gs-open 1.2s linear both; }
+    .lid-blink { animation: gs-blink 6s linear 1.4s infinite; }
+    .iris { animation: gs-glance 6s ease-in-out 1.4s infinite; }
+    .glint { transform-box: view-box; transform-origin: 33.9px 30.1px; animation: gs-glint 0.6s ease-out 0.75s both; }
+    @keyframes gs-open { 0% { transform: scaleY(0); } 25% { transform: scaleY(0); } 75% { transform: scaleY(1.08); } 100% { transform: scaleY(1); } }
+    @keyframes gs-blink { 0% { transform: scaleY(1); } 30% { transform: scaleY(1); } 33% { transform: scaleY(0); } 37% { transform: scaleY(1); } 84% { transform: scaleY(1); } 87% { transform: scaleY(0); } 91% { transform: scaleY(1); } 93% { transform: scaleY(1); } 96% { transform: scaleY(0); } 100% { transform: scaleY(1); } }
+    @keyframes gs-glance { 0%, 50% { transform: none; } 55%, 62% { transform: translateX(-3.5px); } 68%, 74% { transform: translateX(3px); } 79%, 100% { transform: none; } }
+    @keyframes gs-glint { from { opacity: 0; transform: scale(0); } 50% { opacity: 1; transform: scale(1.6); } to { opacity: 1; transform: scale(1); } }
+    .still { display: none; }
+    @media (prefers-reduced-motion: reduce) { .anim { display: none; } .still { display: inline; } }
+  </style>
   <rect width="64" height="64" rx="16" fill="url(#gs-bg)"/>
   <rect width="64" height="64" rx="16" fill="url(#gs-shine)"/>
   <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
     <!-- branch line running out of both corners of the eye -->
     <path d="M3 32h8M53 32h8"/>
-    <!-- the eye -->
-    <path d="M11 32C17 21.5 24 16 32 16s15 5.5 21 16c-6 10.5-13 16-21 16s-15-5.5-21-16Z"/>
-    <!-- the commit node as the iris -->
-    <circle cx="32" cy="32" r="7.5"/>
+    <!-- the eye opens out of the branch line, then blinks and glances around -->
+    <g class="anim">
+      <path d="M11 32C17 21.5 24 16 32 16s15 5.5 21 16c-6 10.5 -13 16 -21 16s-15 -5.5 -21 -16Z">
+        <animate attributeName="d" dur="1.2s" fill="freeze" calcMode="spline" keyTimes="0;0.25;0.75;1" keySplines="0 0 1 1;.2 .8 .4 1;.4 0 .6 1" values="M11 32C17 32 24 32 32 32s15 0 21 0c-6 0 -13 0 -21 0s-15 -0 -21 0Z;M11 32C17 32 24 32 32 32s15 0 21 0c-6 0 -13 0 -21 0s-15 -0 -21 0Z;M11 32C17 20.66 24 14.72 32 14.72s15 5.94 21 17.28c-6 11.34 -13 17.28 -21 17.28s-15 -5.94 -21 -17.28Z;M11 32C17 21.5 24 16 32 16s15 5.5 21 16c-6 10.5 -13 16 -21 16s-15 -5.5 -21 -16Z"/>
+        <animate attributeName="d" begin="1.4s" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.3;0.33;0.37;0.84;0.87;0.91;0.93;0.96;1" keySplines="0 0 1 1;.42 0 1 1;0 0 .58 1;0 0 1 1;.42 0 1 1;0 0 .58 1;0 0 1 1;.42 0 1 1;0 0 .58 1" values="M11 32C17 21.5 24 16 32 16s15 5.5 21 16c-6 10.5 -13 16 -21 16s-15 -5.5 -21 -16Z;M11 32C17 21.5 24 16 32 16s15 5.5 21 16c-6 10.5 -13 16 -21 16s-15 -5.5 -21 -16Z;M11 32C17 32 24 32 32 32s15 0 21 0c-6 0 -13 0 -21 0s-15 -0 -21 0Z;M11 32C17 21.5 24 16 32 16s15 5.5 21 16c-6 10.5 -13 16 -21 16s-15 -5.5 -21 -16Z;M11 32C17 21.5 24 16 32 16s15 5.5 21 16c-6 10.5 -13 16 -21 16s-15 -5.5 -21 -16Z;M11 32C17 32 24 32 32 32s15 0 21 0c-6 0 -13 0 -21 0s-15 -0 -21 0Z;M11 32C17 21.5 24 16 32 16s15 5.5 21 16c-6 10.5 -13 16 -21 16s-15 -5.5 -21 -16Z;M11 32C17 21.5 24 16 32 16s15 5.5 21 16c-6 10.5 -13 16 -21 16s-15 -5.5 -21 -16Z;M11 32C17 32 24 32 32 32s15 0 21 0c-6 0 -13 0 -21 0s-15 -0 -21 0Z;M11 32C17 21.5 24 16 32 16s15 5.5 21 16c-6 10.5 -13 16 -21 16s-15 -5.5 -21 -16Z"/>
+      </path>
+      <g class="iris">
+        <!-- the commit node as the iris -->
+        <ellipse cx="32" cy="32" rx="7.5" ry="7.5">
+          <animate attributeName="ry" dur="1.2s" fill="freeze" calcMode="spline" keyTimes="0;0.25;0.75;1" keySplines="0 0 1 1;.2 .8 .4 1;.4 0 .6 1" values="0;0;8.1;7.5"/>
+          <animate attributeName="ry" begin="1.4s" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.3;0.33;0.37;0.84;0.87;0.91;0.93;0.96;1" keySplines="0 0 1 1;.42 0 1 1;0 0 .58 1;0 0 1 1;.42 0 1 1;0 0 .58 1;0 0 1 1;.42 0 1 1;0 0 .58 1" values="7.5;7.5;0;7.5;7.5;0;7.5;7.5;0;7.5"/>
+        </ellipse>
+        <!-- the spot: a glint on the iris -->
+        <g class="lid-open"><g class="lid-blink"><circle class="glint" cx="33.9" cy="30.1" r="1.9" fill="#fff" stroke="none"/></g></g>
+      </g>
+    </g>
+    <!-- static copy for reduced motion -->
+    <g class="still">
+      <path d="M11 32C17 21.5 24 16 32 16s15 5.5 21 16c-6 10.5 -13 16 -21 16s-15 -5.5 -21 -16Z"/>
+      <circle cx="32" cy="32" r="7.5"/>
+      <circle cx="33.9" cy="30.1" r="1.9" fill="#fff" stroke="none"/>
+    </g>
   </g>
-  <!-- the spot: a glint on the iris -->
-  <circle cx="33.9" cy="30.1" r="1.9" fill="#fff"/>
 </svg>

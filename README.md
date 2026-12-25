@@ -13,25 +13,36 @@
 
 ## Quick start
 
-Open the GitSpot site, enter your GitHub username, pick a style and copy the snippet. Or write it yourself:
+The easiest way is to use the website:
+
+1. Visit **[gitspot.engine-app.com](https://gitspot.engine-app.com)**.
+2. Enter your GitHub username.
+3. Choose a style from the gallery.
+4. Copy the Markdown or HTML snippet it gives you and paste it into your profile README.
+
+### Markdown
+
+If you'd rather write it by hand, this is the recommended snippet:
 
 ```md
-![Profile Views](https://your-domain/api/your-github-username)
+![Profile Views](https://gitspot.engine-app.com/api/<GITHUB_USERNAME>)
 ```
 
 Add `?style=<name>` to use any other style:
 
 ```md
-![Profile Views](https://your-domain/api/your-github-username?style=neon)
+![Profile Views](https://gitspot.engine-app.com/api/<GITHUB_USERNAME>?style=neon)
 ```
 
 Paste it into the `README.md` of your profile repository, the public repository named exactly like your username. It shows at the top of your GitHub profile.
 
-HTML works too, for example to center the badge:
+### HTML
+
+Use HTML when you want more control over layout, for example to center the badge:
 
 ```html
 <p align="center">
-  <img src="https://your-domain/api/your-github-username?style=terminal" alt="Profile Views" />
+  <img src="https://gitspot.engine-app.com/api/<GITHUB_USERNAME>?style=terminal" alt="Profile Views" />
 </p>
 ```
 
