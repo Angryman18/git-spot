@@ -179,12 +179,8 @@ export default function GitHubProfileViewsLanding() {
         </p>
         <p>
           Crafted by{" "}
-          <a href='https://github.com/Angryman18' target='_blank' rel='noreferrer'>
+          <a href='https://x.com/0xShyam0x' target='_blank' rel='noreferrer' className={styles.neon}>
             Shyam Mahanta
-          </a>
-          {" · "}
-          <a href={REPO} target='_blank' rel='noreferrer'>
-            Open source
           </a>
         </p>
       </footer>

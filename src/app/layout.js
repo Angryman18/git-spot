@@ -20,9 +20,31 @@ const serif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const description =
+  "A live profile-view counter badge for your GitHub README. 20 badge styles, one line of Markdown, no sign-up.";
+
 export const metadata = {
-  title: "GitSpot · Profile views for GitHub",
-  description: "GitSpot: a live view counter badge for your GitHub profile, in twenty styles.",
+  metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
+  title: "GitSpot",
+  description,
+  applicationName: "GitSpot",
+  keywords: ["GitHub", "profile views", "view counter", "README badge", "GitHub profile", "visitor counter"],
+  authors: [{ name: "Shyam Mahanta", url: "https://x.com/0xShyam0x" }],
+  creator: "Shyam Mahanta",
+  openGraph: {
+    type: "website",
+    siteName: "GitSpot",
+    title: "GitSpot",
+    description,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "GitSpot",
+    description,
+    creator: "@0xShyam0x",
+  },
 };
 
 export default function RootLayout({ children }) {

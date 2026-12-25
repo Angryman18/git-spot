@@ -193,6 +193,4 @@ npm run previews
 
 This writes one sample SVG per style to `docs/previews/`.
 
-## Credits
-
-Crafted by [Shyam Mahanta](https://github.com/Angryman18).
+[Follow me on X](https://x.com/0xShyam0x)
