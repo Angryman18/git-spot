@@ -16,7 +16,7 @@ export default function Splash() {
     }
     root.classList.add("gs-splashing");
     // fallback in case animationend never fires (background tab, etc.)
-    const t = setTimeout(() => setDone(true), 4000);
+    const t = setTimeout(() => setDone(true), 2500);
     return () => clearTimeout(t);
   }, []);
 
@@ -35,7 +35,6 @@ export default function Splash() {
       }}
     >
       <div className={styles.stage}>
-        <div className={styles.glow} />
         <svg className={styles.logo} viewBox='0 0 64 64' width='112' height='112'>
           <defs>
             <linearGradient id='spl-bg' x1='0' y1='0' x2='1' y2='1'>
